@@ -1,0 +1,45 @@
+# Replace the example proxy addresses before starting the network.
+# Only loopback addresses are allowed for the local SOCKS5 listener.
+listen = "127.0.0.1:1080"
+tun = true
+# Set false to reject captured IPv6 immediately on IPv4-only connections.
+tun_ipv6 = true
+default = "example-socks"
+
+[[proxies]]
+name = "example-socks"
+protocol = "socks5"
+server = "192.0.2.10"
+port = 1080
+
+[[proxies]]
+name = "example-http"
+protocol = "http"
+server = "198.51.100.10"
+port = 3128
+# For authentication, set both username and password.
+
+# First match wins. If your upstream runs locally, put its executable first
+# to prevent TUN from sending its connections back into the same proxy.
+# [[rules]]
+# process = ["/usr/lib/sota-connect/sotavpn", "/usr/libexec/sota-connect/kittend"]
+# outbound = "direct"
+
+# Match names from SOCKS5, TUN TCP TLS SNI or HTTP Host.
+[[rules]]
+domain = ["api.example.org", "*.cdn.example.org", "edge-*.example.net"]
+outbound = "example-socks"
+
+[[rules]]
+ip_cidr = ["203.0.113.0/24", "2001:db8::/32"]
+outbound = "direct"
+
+[[rules]]
+# Use an executable name or absolute path. HTTP CONNECT only supports TCP.
+process = ["curl"]
+outbound = "example-http"
+
+# Uncomment to match all remaining connections with a known domain name.
+# [[rules]]
+# domain = ["*"]
+# outbound = "direct"

@@ -1,0 +1,23 @@
+[package]
+name = "proxy-manager"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4.6", features = ["derive"] }
+crossterm = "0.29"
+futures = "0.3"
+httparse = "1.10"
+ipnet = { version = "2", features = ["serde"] }
+netstack-smoltcp = "0.2.5"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm_0_29", "layout-cache"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+signal-hook = "0.4"
+socket2 = { version = "0.6", features = ["all"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "io-util", "macros", "net", "time"] }
+toml = "1.2"
+tun-rs = { version = "2.8", features = ["async_tokio"] }

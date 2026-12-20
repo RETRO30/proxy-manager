@@ -1,0 +1,7 @@
+target
+config.toml
+*.local.toml
+
+__pycache__
+
+*.log
